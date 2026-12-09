@@ -14,8 +14,8 @@
   ],
   "author": "0badran",
   "bin": {
-    "toolg": "./dist/main.js",
-    "toolg-init": "./dist/scripts/cli.js"
+    "toolg": "dist/main.js",
+    "toolg-init": "dist/scripts/cli.js"
   },
   "repository": {
     "type": "git",
