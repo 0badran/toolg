@@ -11,6 +11,7 @@ const force = process.argv.includes('--force');
 
 inquirer
    .prompt<InitAnswers>([
+      { type: 'confirm', name: 'jest', message: 'Set up Jest and generate starter tests?', default: true },
       {
          type: 'confirm',
          name: 'nextjs',
@@ -24,6 +25,10 @@ inquirer
    ])
    .then((answers) => {
       const root = getProjectRoot();
+
+      const configPath = path.join(root, 'toolg.config.json');
+      if (fs.existsSync(configPath) && !force) { console.error('toolg.config.json already exists. Use --force to replace it.'); process.exit(1); }
+      if (!answers.jest) { fs.writeFileSync(configPath, JSON.stringify(answers, null, 2)); console.log('toolg configured without Jest.'); return; }
 
       // Preflight: refuse before installing anything if setup files would be overwritten.
       if (!force) {
@@ -52,7 +57,6 @@ inquirer
          }
          addTestScript(root);
 
-         const configPath = path.join(root, 'toolg.config.json');
          if (fs.existsSync(configPath) && !force) {
             console.warn('toolg.config.json already exists - keeping it (use --force to overwrite).');
          } else {

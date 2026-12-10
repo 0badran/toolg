@@ -2,6 +2,7 @@ import fs from 'fs';
 import { getProjectRoot } from '../utils/utils.js';
 
 export interface ToolgConfig {
+   jest?: boolean;
    nextjs: boolean;
    typescript: boolean;
 }

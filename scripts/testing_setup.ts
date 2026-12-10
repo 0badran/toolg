@@ -3,6 +3,7 @@ import path from 'path';
 import { writeFiles, type GeneratedFile, type WriteOptions } from '../utils/utils.js';
 
 export interface InitAnswers {
+   jest: boolean;
    nextjs: boolean;
    typescript: boolean;
 }
@@ -34,7 +35,7 @@ const createJestConfig = nextJest({ dir: './' });
 /** @type {import('jest').Config} */
 const config = {
    testEnvironment: 'jest-environment-jsdom',
-   setupFilesAfterEach: ['<rootDir>/${setupFile}'],
+   setupFilesAfterEnv: ['<rootDir>/${setupFile}'],
 };
 
 export default createJestConfig(config);
@@ -55,7 +56,7 @@ export default createJestConfig(config);
 `]);
       files.push([path.join(root, 'jest.config.cjs'), `module.exports = {
    testEnvironment: 'jest-environment-jsdom',
-   setupFilesAfterEach: ['<rootDir>/${setupFile}'],
+   setupFilesAfterEnv: ['<rootDir>/${setupFile}'],
 };
 `]);
    }
