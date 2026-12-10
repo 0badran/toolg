@@ -18,6 +18,8 @@ export function convertCase(str: string, format: CaseFormat = 'camel'): string {
    if (!str) return '';
 
    const words = str
+      .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2')
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
       .replace(/[-_\s]+/g, ' ')
       .trim()
       .split(' ')
